@@ -3,6 +3,9 @@
 // 1. barre cuivre — telephone + WhatsApp + liens institutionnels (desktop)
 // 2. barre claire — logo (centre sur mobile) + menu services
 const wa = 'https://wa.me/33683961518';
+
+// Sur la page devis gratuit, aucun lien « Devis gratuit » : la page ne renvoie pas vers elle-même.
+const surDevis = (Astro.url.pathname.replace(/\/+$/, '') || '/') === '/devis-gratuit';
 ---
 <header class="entete">
   <div class="entete__topbar">
@@ -22,7 +25,7 @@ const wa = 'https://wa.me/33683961518';
           <li><a href="/">Accueil</a></li>
           <li><a href="/a-propos/">À propos</a></li>
           <li><a href="/prix-couvreur/">Prix</a></li>
-          <li><a href="/devis-gratuit/">Devis gratuit</a></li>
+          {!surDevis && <li><a href="/devis-gratuit/">Devis gratuit</a></li>}
         </ul>
       </nav>
     </div>
@@ -59,7 +62,7 @@ const wa = 'https://wa.me/33683961518';
           <li class="entete__menu-extra"><a href="/fenetre-de-toit-velux/">Fenêtre de toit Velux</a></li>
           <li class="entete__menu-extra"><a href="/ramonage-cheminee/">Ramonage</a></li>
           <li class="entete__menu-extra"><a href="/inspection-toiture-drone/">Inspection par drone</a></li>
-          <li class="entete__menu-mobile entete__menu-devis"><a href="/devis-gratuit/">Demander un devis gratuit <span class="btn__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>
+          {!surDevis && <li class="entete__menu-mobile entete__menu-devis"><a href="/devis-gratuit/">Demander un devis gratuit <span class="btn__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></li>}
         </ul>
       </nav>
     </div>
@@ -106,8 +109,9 @@ const wa = 'https://wa.me/33683961518';
   .entete__tel:hover, .entete__wa:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 10px 22px rgb(0 42 69 / .22); }
   .entete__tel { background: var(--blanc); color: var(--bleu-fonce); }
   .entete__tel:hover { background: var(--gris-100); color: var(--bleu-fonce); }
-  .entete__wa { background: #25D366; color: var(--blanc); }
-  .entete__wa:hover { background: #1ebe5b; color: var(--blanc); }
+  /* Texte bleu nuit sur le vert WhatsApp : 7,4:1 (le blanc ne faisait que 2:1) */
+  .entete__wa { background: #25D366; color: var(--nuit); }
+  .entete__wa:hover { background: #1ebe5b; color: var(--nuit); }
   .entete__wa .icone { width: 1.15rem; height: 1.15rem; }
   .entete__tel .icone-tel { width: 18px; height: 18px; }
 
@@ -208,6 +212,7 @@ const wa = 'https://wa.me/33683961518';
 
     .entete__menu-mobile, .entete__menu-extra { display: block; }
     .entete__menu li { border-bottom: 1px solid var(--gris-100); }
+    .entete__menu li:last-child { border-bottom: none; }
     .entete__menu a { display: block; padding: 0.9em 0.2em; font-size: 1.02rem; }
 
     /* Lien devis mis en avant en bas du menu */

@@ -108,7 +108,7 @@ const moisMaj = r.mois.charAt(0).toUpperCase() + r.mois.slice(1);
   <!-- ══ HERO ══ -->
   <section class="dr-hero">
     <div class="conteneur">
-      <FilAriane id={`${pageUrl}#breadcrumb`} items={[{ label: 'Accueil', href: '/' }, ...(r.pageVille === '/' ? [] : [{ label: villeNom, href: r.pageVille }]), { label: r.h1 }]} />
+      <FilAriane id={`${pageUrl}#breadcrumb`} items={[...(r.pageVille === '/' ? [{ label: villeNom, href: '/' }] : [{ label: 'Accueil', href: '/' }, { label: villeNom, href: r.pageVille }]), { label: r.h1 }]} />
     </div>
     <div class="conteneur dr-hero__grille">
       <h1 class="dr-hero__titre">{r.h1}</h1>

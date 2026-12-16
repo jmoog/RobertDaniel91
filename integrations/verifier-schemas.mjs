@@ -8,6 +8,8 @@
 //   - avec ce que la page affiche (téléphone, adresse, horaires, fil d'Ariane,
 //     balise canonique, nom du site) ;
 //   - avec le site (pages et images citées qui existent, logo aux bonnes dimensions).
+// Il contrôle aussi le plan de site XML : toutes les pages indexables, elles seules,
+// et ses copies aux adresses /sitemap.xml et /sitemaps.xml.
 //
 // Lancement seul :  node integrations/verifier-schemas.mjs dist/client
 // ════════════════════════════════════════════════════════════════════
@@ -64,6 +66,7 @@ export function verifier(racine) {
   let controlees = 0;
   let reference = null; // nœud entreprise de la page d'accueil
   const entreprises = new Map(); // empreinte → pages
+  const indexables = new Set(); // adresses canoniques des pages à faire figurer dans le plan de site XML
 
   // Une adresse du site existe-t-elle dans la construction ?
   const existe = (origine, url) => {
@@ -88,6 +91,7 @@ export function verifier(racine) {
       continue;
     }
     controlees++;
+    if (page.endsWith('/') && !/noindex/.test(robots)) indexables.add(attribut(html, /<link rel="canonical" href="([^"]+)"/));
 
     // 1. Un seul bloc, lisible, sous forme de graphe
     if (blocs.length > 1) ko(`${blocs.length} blocs JSON-LD au lieu d'un seul graphe`);
@@ -239,6 +243,21 @@ export function verifier(racine) {
         if (logo.width && (logo.width !== d.largeur || logo.height !== d.hauteur)) erreurs.push(`logo : dimensions déclarées ${logo.width} × ${logo.height}, fichier ${d.largeur} × ${d.hauteur}`);
       }
     }
+  }
+
+  // 14. Plan de site XML : toutes les pages indexables, et elles seules ; copies aux adresses usuelles
+  const lire = (nom) => (existsSync(join(racine, nom)) ? readFileSync(join(racine, nom), 'utf8') : null);
+  const liste = lire('sitemap-0.xml');
+  if (!lire('sitemap-index.xml') || !liste) erreurs.push('plan de site XML absent (sitemap-index.xml ou sitemap-0.xml)');
+  else {
+    const dansLePlan = [...liste.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const attendues = [...indexables].sort();
+    for (const u of attendues) if (!dansLePlan.includes(u)) erreurs.push(`plan de site XML : page indexable absente (${u})`);
+    for (const u of dansLePlan) if (!indexables.has(u)) erreurs.push(`plan de site XML : adresse non indexable ou inexistante (${u})`);
+    if (new Set(dansLePlan).size !== dansLePlan.length) erreurs.push('plan de site XML : adresse en double');
+    for (const copie of ['sitemap.xml', 'sitemaps.xml']) if (!lire(copie)) erreurs.push(`plan de site XML : /${copie} absent (réponse 404 pour les outils qui l'interrogent)`);
+    const robots = lire('robots.txt') || '';
+    if (!/^Sitemap:\s*\S+\/sitemap-index\.xml\s*$/m.test(robots)) erreurs.push('robots.txt ne déclare pas sitemap-index.xml');
   }
 
   return { erreurs, avertissements, pages: controlees };

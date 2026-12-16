@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
 import verifierSchemas from './integrations/verifier-schemas.mjs';
+import aliasSitemap from './integrations/sitemap-alias.mjs';
 
 export default defineConfig({
   site: 'https://robert-daniel-couverture.fr',
@@ -31,9 +32,7 @@ export default defineConfig({
   // ── Redirections 301 ──────────────────────────────────────────────
   // Source : plan-redirections-301-definitif.csv
   redirects: {
-    // Sitemaps
-    '/sitemaps.xml': '/sitemap-index.xml',
-    '/sitemap.xml': '/sitemap-index.xml',
+    // Sitemaps : /sitemap.xml et /sitemaps.xml sont de vrais fichiers (integrations/sitemap-alias.mjs)
 
     // Cocon zinguerie
     '/services/gouttieres-zinc-91/': '/zinguerie/gouttieres-zinc/',
@@ -114,9 +113,8 @@ export default defineConfig({
     '/couvreur-a-orsay-91400/installation-de-fenetre-de-toit-a-orsay/': '/couvreur-orsay/',
   },
 
+  // L'ordre compte : le plan de site, ses copies, puis le contrôle qui relit le tout
   integrations: [
-    // Contrôle des données structurées en fin de construction : une incohérence arrête la mise en ligne
-    verifierSchemas(),
     sitemap({
       filter: (page) => !page.includes('/merci/') && !page.includes('/remplacement-toiture/') && !page.includes('/contact/'),
       serialize(item) {
@@ -142,5 +140,9 @@ export default defineConfig({
         return item;
       },
     }),
+    // /sitemap.xml et /sitemaps.xml : copies servies en 200
+    aliasSitemap(),
+    // Contrôle des données structurées et du plan de site en fin de construction : une incohérence arrête la mise en ligne
+    verifierSchemas(),
   ],
 });

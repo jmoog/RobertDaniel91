@@ -184,6 +184,8 @@ export function verifier(racine) {
         if (o.uploadDate && !/T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)$/.test(o.uploadDate)) ko(`vidéo : uploadDate « ${o.uploadDate} » sans heure ni fuseau`);
       }
       if (types(o).includes('ImageObject') && typeof o.creator === 'string') ko('photo : creator doit être une référence, pas un texte');
+      // Vocabulaire : un code postal se déclare dans une adresse, pas sur une commune ou un lieu
+      if (o.postalCode != null && !types(o).some((t) => ['PostalAddress', 'GeoCoordinates', 'GeoShape', 'DefinedRegion'].includes(t))) ko(`${types(o).join('/')} « ${o.name || ''} » : postalCode n'existe pas sur ce type, le placer dans address`);
     });
 
     // 10. Adresses du site citées dans les schémas : la page ou le fichier existe

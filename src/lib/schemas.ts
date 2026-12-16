@@ -123,7 +123,8 @@ function noeudEntreprise(): Noeud {
     sameAs: [e.ficheGoogle],
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Essonne' },
-      ...villes.map((v) => ({ '@type': 'City', name: v.nom, postalCode: v.codePostal })),
+      // Le code postal d'une commune se porte par son adresse : schema.org ne connaît pas postalCode sur City
+      ...villes.map((v) => ({ '@type': 'City', name: v.nom, address: { '@type': 'PostalAddress', postalCode: v.codePostal, addressLocality: v.nom, addressCountry: 'FR' } })),
     ],
     openingHoursSpecification: e.horaires.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.jours, opens: h.ouvre, closes: h.ferme })),
     hasOfferCatalog: {

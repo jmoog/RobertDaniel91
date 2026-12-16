@@ -67,6 +67,7 @@ export function verifier(racine) {
   let reference = null; // nœud entreprise de la page d'accueil
   const entreprises = new Map(); // empreinte → pages
   const indexables = new Set(); // adresses canoniques des pages à faire figurer dans le plan de site XML
+  const datesDeclarees = new Map(); // adresse canonique → dateModified du nœud de page
 
   // Une adresse du site existe-t-elle dans la construction ?
   const existe = (origine, url) => {
@@ -148,6 +149,7 @@ export function verifier(racine) {
       else {
         if (pageWeb.url !== canonique) ko(`page : url ${pageWeb.url} différente de la balise canonique ${canonique}`);
         if (!pageWeb.name || !pageWeb.description) ko('page : name ou description manquant');
+        datesDeclarees.set(canonique, pageWeb.dateModified);
         const rattachements = [].concat(pageWeb.isPartOf || []).map((x) => x['@id']);
         if (!rattachements.includes(site?.['@id'])) ko("page : isPartOf ne désigne pas le site");
       }
@@ -255,6 +257,14 @@ export function verifier(racine) {
     for (const u of attendues) if (!dansLePlan.includes(u)) erreurs.push(`plan de site XML : page indexable absente (${u})`);
     for (const u of dansLePlan) if (!indexables.has(u)) erreurs.push(`plan de site XML : adresse non indexable ou inexistante (${u})`);
     if (new Set(dansLePlan).size !== dansLePlan.length) erreurs.push('plan de site XML : adresse en double');
+    // Date de dernière modification : présente, plausible, et la même que dans les données structurées de la page
+    const jourJ = new Date(Date.now() + 36 * 3600 * 1000).toISOString().slice(0, 10);
+    for (const [, loc, reste] of liste.matchAll(/<url><loc>([^<]+)<\/loc>([\s\S]*?)<\/url>/g)) {
+      const date = (reste.match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1];
+      if (!date) { erreurs.push(`plan de site XML : pas de date de modification pour ${loc}`); continue; }
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date > jourJ) erreurs.push(`plan de site XML : date « ${date} » invalide ou dans le futur pour ${loc}`);
+      if (datesDeclarees.get(loc) !== date) erreurs.push(`plan de site XML : date ${date} différente de celle des données structurées (${datesDeclarees.get(loc) || 'absente'}) pour ${loc}`);
+    }
     for (const copie of ['sitemap.xml', 'sitemaps.xml']) if (!lire(copie)) erreurs.push(`plan de site XML : /${copie} absent (réponse 404 pour les outils qui l'interrogent)`);
     const robots = lire('robots.txt') || '';
     if (!/^Sitemap:\s*\S+\/sitemap-index\.xml\s*$/m.test(robots)) erreurs.push('robots.txt ne déclare pas sitemap-index.xml');

@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
 import verifierSchemas from './integrations/verifier-schemas.mjs';
 import aliasSitemap from './integrations/sitemap-alias.mjs';
+import datesPages, { dateDe } from './integrations/dates-pages.mjs';
 
 export default defineConfig({
   site: 'https://robert-daniel-couverture.fr',
@@ -113,9 +114,13 @@ export default defineConfig({
     '/couvreur-a-orsay-91400/installation-de-fenetre-de-toit-a-orsay/': '/couvreur-orsay/',
   },
 
-  // L'ordre compte : le plan de site, ses copies, puis le contrôle qui relit le tout
+  // L'ordre compte : les dates des pages, le plan de site, ses copies, puis le contrôle qui relit le tout
   integrations: [
+    // Date de dernière modification de chaque page, constatée sur son contenu (src/data/dates-pages.json)
+    datesPages(),
     sitemap({
+      // Pas d'extensions actualités, langues, images ou vidéos dans ce plan : on ne les déclare pas
+      namespaces: { news: false, xhtml: false, image: false, video: false },
       filter: (page) => !page.includes('/merci/') && !page.includes('/remplacement-toiture/') && !page.includes('/contact/'),
       serialize(item) {
         const u = new URL(item.url);
@@ -137,6 +142,9 @@ export default defineConfig({
         else item.priority = 0.7;
 
         item.changefreq = 'monthly';
+        // Seule donnée du plan que Google exploite, à condition qu'elle soit exacte
+        const modifie = dateDe(item.url);
+        if (modifie) item.lastmod = modifie;
         return item;
       },
     }),

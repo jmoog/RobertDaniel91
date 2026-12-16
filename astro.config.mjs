@@ -97,6 +97,9 @@ export default defineConfig({
     '/ramonage-de-cheminees-dans-l-essonne-91/': '/ramonage-cheminee/',
     '/services/ramonage-cheminee-91/': '/ramonage-cheminee/',
 
+    // Page galerie des réalisations supprimée (déc. 2026) : les chantiers restent sous /realisations/[chantier]/
+    '/realisations/': '/',
+
     // Pages villes
     // Page Étréchy fusionnée dans l'accueil (déc. 2026)
     '/couvreur-etrechy/': '/',

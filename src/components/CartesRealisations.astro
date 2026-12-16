@@ -9,6 +9,7 @@ export interface Props {
   titre?: string;
   intro?: string;
   limite?: number;
+  /** Sans effet depuis la suppression de la page /realisations/ (déc. 2026) ; conservé pour les appels existants */
   lienTout?: boolean;
   fond?: 'blanc' | 'gris';
   /** Titre (ancre) et texte propres à une page, par slug — sans toucher aux données de la réalisation */
@@ -20,7 +21,7 @@ export interface Props {
   /** « duo » : cartes horizontales (photo à gauche) sur deux colonnes, pour mettre en avant 4 chantiers */
   disposition?: 'grille' | 'duo';
 }
-const { slugs, titre, intro, limite, lienTout = true, fond = 'blanc', perso = {}, centre = false, titreStyle, disposition = 'grille' } = Astro.props;
+const { slugs, titre, intro, limite, fond = 'blanc', perso = {}, centre = false, titreStyle, disposition = 'grille' } = Astro.props;
 let items = slugs ? slugs.map((s) => realisations.find((r) => r.slug === s)).filter(Boolean) : realisations;
 if (limite) items = items.slice(0, limite);
 ---
@@ -56,9 +57,6 @@ if (limite) items = items.slice(0, limite);
           );
         })}
       </ul>
-      {lienTout && (
-        <p class="realisations-bloc__tout"><a href="/realisations/" class="btn btn--bleu">Toutes mes réalisations <span class="btn__fleche" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>
-      )}
     </div>
   </section>
 )}
@@ -85,7 +83,6 @@ if (limite) items = items.slice(0, limite);
   .carte-chantier__lien::after { content: ""; position: absolute; inset: 0; border-radius: var(--rayon); }
   .carte-chantier:hover .carte-chantier__lien, .carte-chantier__lien:focus-visible { text-decoration: underline; }
   .carte-chantier p:last-child { margin: 0; color: var(--gris-700); font-size: 0.95rem; }
-  .realisations-bloc__tout { margin: 2rem 0 0; text-align: center; }
   .carte-chantier__insec { white-space: nowrap; }
 
   /* Plus de 3 cartes centrées : la dernière rangée reste centrée */

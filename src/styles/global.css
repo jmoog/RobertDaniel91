@@ -71,14 +71,21 @@
   --cuivre-fonce: #b5160f;/* rouge fonce — survol bouton */
   --cuivre-pale: #fceae9; /* rouge pale — fond doux */
 
-  /* Neutres */
+  /* Neutres — contrastes renforcés (déc. 2026) */
   --noir: #1a1a1a;        /* anthracite — texte courant */
-  --gris-700: #41464b;
-  --gris-500: #6c6c6c;    /* gris ardoise (logo) */
-  --gris-200: #d8dcdf;
-  --gris-100: #edeff1;
-  --gris-50: #f4f6f7;
+  --gris-700: #41464b;    /* paragraphes : 9,5:1 sur blanc, 8:1 sur fond teinté */
+  --gris-500: #5c636b;    /* texte secondaire (dates, fil d'Ariane) : 5:1 sur fond teinté */
+  --gris-200: #c5cfd9;    /* filets, pastilles inactives */
+  --gris-100: #dbe3eb;    /* survols, fonds d'attente */
+  --gris-50: #e6edf3;     /* fond des sections alternées et des blocs en creux */
   --blanc: #ffffff;
+
+  /* Surfaces : page blanche / section teintée / bloc bleu nuit.
+     Source unique pour tout le site (plus de jetons redéfinis page par page). */
+  --nuit: #062a45;
+  --rouge-clair: #ff5449;   /* nom en rouge sur bleu nuit : 4,6:1 (#ff4d42 restait à 4,49:1 sur mobile) */
+  --ligne: #ccd6e0;         /* contour gris neutre des cartes et des encadrés */
+  --bordure-champ: #8a94a0; /* contour des champs de formulaire : 3:1 sur blanc */
 
   /* Typo : Lexend pour les titres, Red Hat Display pour les textes */
   --font: 'Red Hat Display', system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -87,8 +94,10 @@
   /* Espacements & divers */
   --conteneur: 1200px;
   --rayon: 10px;
-  --ombre: 0 2px 12px rgba(0, 73, 123, 0.09);
+  --ombre: 0 1px 2px rgb(6 42 69 / .06), 0 8px 22px rgb(6 42 69 / .10);
   --ombre-forte: 0 8px 30px rgba(0, 73, 123, 0.16);
+  --ombre-carte: var(--ombre);
+  --ombre-carte-hover: 0 2px 4px rgb(6 42 69 / .08), 0 18px 40px rgb(6 42 69 / .18);
   --transition: 0.2s ease;
 }
 
@@ -114,7 +123,7 @@ a:hover { color: var(--bleu-fonce); }
 ul, ol { padding-left: 1.2em; }
 
 /* ── Typographie ───────────────────────────────────────────────── */
-h1, h2, h3, h4 { font-family: var(--font-titres); line-height: 1.2; color: var(--bleu); text-wrap: balance; font-weight: 700; }
+h1, h2, h3, h4 { font-family: var(--font-titres); line-height: 1.2; color: var(--bleu-fonce); text-wrap: balance; font-weight: 700; }
 p, li { text-wrap: pretty; text-align: left; }
 h1 { font-size: clamp(1.9rem, 4.5vw, 3rem); font-weight: 800; }
 h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
@@ -273,6 +282,17 @@ h3 { font-size: 1.2rem; }
   transition: box-shadow var(--transition), transform var(--transition);
 }
 .carte:hover { box-shadow: var(--ombre-forte); transform: translateY(-3px); }
+
+/* ── Blocs posés dans une section (déc. 2026) ──────────────────────
+   Trois niveaux de surface : la page (blanc), la section alternée (fond
+   teinté --gris-50), le bloc posé dedans. Chaque bloc porte un contour
+   gris neutre : une carte blanche se détache du fond teinté, un bloc teinté
+   se détache du blanc. Jamais de filet de couleur. */
+.carte, .dr-carte, .dr-equip__carte, .dr-etape, .dr-conseil, .dr-sous__carte,
+.dr-garantie, .dr-ramonage, .dr-tableau-wrap, .dr-villes a,
+.et-cas__carte, .et-mairie, .et-app {
+  border: 1px solid var(--ligne);
+}
 
 /* ── Hero ─────────────────────────────────────────────────────── */
 .hero { background: var(--blanc); padding-block: clamp(2.5rem, 5vw, 4.5rem); }

@@ -341,8 +341,8 @@ const extraSchemas = [{
   <!-- ══ AVIS ══ -->
   <AvisGoogle titre="Les avis de mes clients dans l'Essonne" ids={['jean-christophe-nuquet', 'guillaume-gradeau', 'laurent-sortant', 'morgane-duval-yoan-palumbo', 'jef', 'levy-sabas', 'roselyne', 'zazounette', 'eric-jabaud', 'michel-curan', 'nadege-fernandez', 'michel-s']} fond="gris" />
 
-  <!-- ══ ZONE D'INTERVENTION ══ -->
-  <section class="dr-section dr-section--gris">
+  <!-- ══ ZONE D'INTERVENTION (fond blanc : les avis juste au-dessus sont sur fond teinté) ══ -->
+  <section class="dr-section">
     <div class="conteneur">
       <h2 class="dr-h2 dr-centre" data-anim="up">Les communes dans lesquelles j'interviens</h2>
       <p class="dr-villes__texte" data-anim="up">Vous avez besoin d'un couvreur dans l'Essonne (91)&nbsp;? J'interviens chez vous dans la vallée de la Juine, autour d'Étampes et d'Arpajon, et jusqu'à Orsay, pour rénover, réparer ou nettoyer votre toiture.</p>
@@ -354,7 +354,7 @@ const extraSchemas = [{
   </section>
 
   <!-- ══ CTA FINAL (photo du camion) ══ -->
-  <section class="dr-section dr-section--cta">
+  <section class="dr-section dr-section--cta dr-section--cta-blanc">
     <div class="conteneur">
       <div class="dr-cta" data-anim="up">
         <figure class="dr-cta__media">
@@ -424,14 +424,7 @@ const extraSchemas = [{
 </script>
 
 <style>
-  /* ── Jetons locaux (charte Robert Daniel) ── */
-  .dr-hero, .dr-section, .dr-bande {
-    --nuit: #062a45;
-    --rouge-clair: #ff4d42;
-    --ombre-carte: 0 6px 20px rgb(0 73 123 / .07);
-    --ombre-carte-hover: 0 16px 34px rgb(0 73 123 / .15);
-    --ligne: #e2e6ea;
-  }
+  /* Couleurs, ombres et contours : jetons de src/styles/global.css */
 
   /* ── Apparitions ── */
   [data-anim] { opacity: 0; transition: opacity .7s ease, transform .7s ease; }
@@ -576,7 +569,7 @@ const extraSchemas = [{
   }
   .et-app__icone svg { width: 26px; height: 26px; }
   .et-app__icone--waze { background: #33ccff; }
-  .et-app__icone--maps { background: #fff; box-shadow: inset 0 0 0 1px #e2e6ea; }
+  .et-app__icone--maps { background: #fff; box-shadow: inset 0 0 0 1px var(--ligne); }
   @media (max-width: 1023px) { .et-bureau { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
 
   /* Adresse dans le héro et dans le dernier appel à l'action */
@@ -716,6 +709,9 @@ const extraSchemas = [{
     display: inline-block; padding: 9px 16px; border-radius: 999px; background: var(--bleu-fonce); color: #fff; font-weight: 700;
   }
   .dr-villes a:hover { background: var(--bleu); color: #fff; }
+  /* Sur fond blanc, les pastilles sont teintées (en creux) au lieu d'être blanches */
+  .dr-section:not(.dr-section--gris) .dr-villes a { background: var(--gris-50); box-shadow: none; }
+  .dr-section:not(.dr-section--gris) .dr-villes a:hover { background: var(--bleu); color: #fff; }
 
   :global(section.realisations-bloc h2) { font-size: clamp(18px, .6rem + 2.6vw, 36px); text-wrap: balance; }
   /* ── Titres des cartes réalisations : 2 lignes max (override propre au draft) ── */
@@ -723,6 +719,7 @@ const extraSchemas = [{
 
   /* ── CTA final : carte bleu nuit + photo du camion ── */
   .dr-section--cta { padding-top: 0; background: var(--gris-50); }
+  .dr-section--cta-blanc { background: var(--blanc); }
   .dr-cta {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden;
     background: var(--nuit); border-radius: 18px; box-shadow: 0 20px 50px rgb(0 42 69 / .22);

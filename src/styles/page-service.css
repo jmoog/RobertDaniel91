@@ -6,14 +6,7 @@
    Classes préfixées dr- ; ne pas importer avec design-accueil.css.
    ════════════════════════════════════════════════════════════════════ */
 
-  /* ── Jetons locaux (mêmes valeurs que la page d'accueil) ── */
-  .dr-hero, .dr-section, .dr-bande {
-    --nuit: #062a45;
-    --rouge-clair: #ff4d42;
-    --ombre-carte: 0 6px 20px rgb(0 73 123 / .07);
-    --ombre-carte-hover: 0 16px 34px rgb(0 73 123 / .15);
-    --ligne: #e2e6ea;
-  }
+  /* Couleurs, ombres et contours : jetons de src/styles/global.css */
 
   /* ── Apparitions ── */
   [data-anim] { opacity: 0; transition: opacity .7s ease, transform .7s ease; }

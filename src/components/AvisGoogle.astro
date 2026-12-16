@@ -213,11 +213,11 @@ const chevron = (sens: 'g' | 'd') =>
   .avis-g__resume {
     display: inline-flex; align-items: center; gap: 14px; flex-shrink: 0;
     padding: 14px 22px; background: var(--blanc); border-radius: 14px;
-    box-shadow: 0 6px 20px rgb(0 73 123 / .08); text-decoration: none; color: inherit;
+    border: 1px solid var(--ligne); box-shadow: var(--ombre-carte); text-decoration: none; color: inherit;
     transition: transform .25s ease, box-shadow .25s ease;
   }
   .avis-g--blanc .avis-g__resume { background: var(--gris-50); box-shadow: none; }
-  .avis-g__resume:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 12px 26px rgb(0 73 123 / .14); }
+  .avis-g__resume:hover { transform: translate3d(0, -2px, 0); box-shadow: var(--ombre-carte-hover); }
   .avis-g__moyenne {
     font-family: var(--font-titres); font-weight: 700; font-size: 44px; line-height: 1; color: var(--bleu-fonce);
   }
@@ -245,8 +245,8 @@ const chevron = (sens: 'g' | 'd') =>
 
   .avis-g__nav {
     align-items: center; justify-content: center; flex-shrink: 0;
-    width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
-    background: var(--blanc); color: var(--bleu); box-shadow: 0 4px 14px rgb(0 73 123 / .14);
+    width: 46px; height: 46px; padding: 0; border: 1px solid var(--ligne); border-radius: 50%; cursor: pointer;
+    background: var(--blanc); color: var(--bleu); box-shadow: var(--ombre-carte);
     transition: background-color .25s ease, color .25s ease, transform .25s ease;
   }
   .avis-g--blanc .avis-g__nav { background: var(--gris-50); box-shadow: none; }
@@ -259,7 +259,7 @@ const chevron = (sens: 'g' | 'd') =>
   .avis-g__points { justify-content: center; gap: 8px; margin-top: 2px; }
   .avis-g__points :global(button) {
     width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
-    background: var(--gris-200); transition: width .3s ease, background-color .3s ease;
+    background: var(--bordure-champ); transition: width .3s ease, background-color .3s ease;
   }
   .avis-g__points :global(button[aria-current='true']) { width: 26px; background: var(--bleu); }
 
@@ -268,7 +268,7 @@ const chevron = (sens: 'g' | 'd') =>
     flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start;
     display: flex; flex-direction: column; gap: 14px;
     padding: 26px 24px; background: var(--blanc); border-radius: 14px;
-    box-shadow: 0 6px 20px rgb(0 73 123 / .07); text-align: left;
+    border: 1px solid var(--ligne); box-shadow: var(--ombre-carte); text-align: left;
   }
   .avis-g--blanc .avis-g__carte { background: var(--gris-50); box-shadow: none; }
   .avis-g__note { display: inline-flex; gap: 2px; }
@@ -294,7 +294,7 @@ const chevron = (sens: 'g' | 'd') =>
   /* Pied de carte : nom + date à gauche, logo Google à droite */
   .avis-g__auteur {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--gris-100);
+    margin: auto 0 0; padding-top: 14px; border-top: 1px solid var(--ligne);
   }
   .avis-g__ident { min-width: 0; }
   .avis-g__nom { display: block; font-family: var(--font-titres); font-weight: 700; color: var(--bleu-fonce); line-height: 1.3; }

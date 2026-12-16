@@ -128,7 +128,7 @@ const extraSchemas = [{
       </figure>
 
       <div class="dr-hero__texte">
-        <p class="dr-hero__lead">Votre <strong>artisan couvreur à Étréchy</strong> pour tous travaux de couverture, zinguerie, charpente et isolation dans l'Essonne :</p>
+        <p class="dr-hero__lead">Votre <strong>artisan couvreur à Étréchy</strong> pour tous travaux de couverture, zinguerie, charpente et isolation dans l'Essonne (91) :</p>
         <ul class="dr-coches">
           <li>15 années d'expérience</li>
           <li>Devis gratuit et sans engagement</li>
@@ -197,7 +197,7 @@ const extraSchemas = [{
   <!-- ══ PRESTATIONS ══ -->
   <section class="dr-section dr-section--gris">
     <div class="conteneur">
-      <h2 class="dr-h2 dr-centre" data-anim="up">Mes services de couvreur zingueur dans l'Essonne</h2>
+      <h2 class="dr-h2 dr-centre" data-anim="up">Mes services de couvreur zingueur dans l'Essonne (91)</h2>
       <div class="dr-cartes">
         {savoirFaire.map((s) => (
           <article class="dr-carte" data-anim="up">
@@ -343,6 +343,7 @@ const extraSchemas = [{
   <section class="dr-section dr-section--gris">
     <div class="conteneur">
       <h2 class="dr-h2 dr-centre" data-anim="up">Les communes dans lesquelles j'interviens</h2>
+      <p class="dr-villes__texte" data-anim="up">Vous avez besoin d'un couvreur dans l'Essonne (91)&nbsp;? J'interviens chez vous dans la vallée de la Juine, autour d'Étampes et d'Arpajon, et jusqu'à Orsay, pour rénover, réparer ou nettoyer votre toiture. Votre commune ne figure pas dans cette liste&nbsp;? Appelez-moi&nbsp;: je travaille dans tout le département, et mes devis sont gratuits et sans engagement.</p>
       <ul class="dr-villes" data-anim="up">
         {villes.map((v) => (<li>{v.url === '/' ? <span class="dr-villes__ici">{v.nom}</span> : <a href={`/${v.slug}/`}>{v.nom}</a>}</li>))}
       </ul>
@@ -699,6 +700,7 @@ const extraSchemas = [{
   @media (max-width: 1023px) { .dr-avis { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 
   /* ── Communes ── */
+  .dr-villes__texte { max-width: 820px; margin: 24px auto 0; font-size: 17px; line-height: 1.7; color: var(--gris-700); text-align: left; }
   .dr-villes { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .dr-villes a {
     display: inline-block; padding: 9px 16px; border-radius: 999px; background: #fff; color: var(--bleu-fonce);

@@ -3,7 +3,7 @@ import services from '../data/services.json';
 import villes from '../data/villes.json';
 const tel = '06 83 96 15 18';
 const email = 'robert.entreprise@outlook.fr';
-const fiche = 'https://maps.app.goo.gl/rYpVbKYbBB64Uk2y6';
+const fiche = 'https://maps.google.com/?cid=15045529930066125536';
 ---
 <footer class="pied">
   <div class="conteneur pied__grille">
@@ -51,7 +51,7 @@ const fiche = 'https://maps.app.goo.gl/rYpVbKYbBB64Uk2y6';
     </div>
 
     <nav class="pied__bloc" aria-label="Prestations">
-      <h2>Mes prestations</h2>
+      <p class="pied__titre">Mes prestations</p>
       <ul>
         {services.map((s) => (
           <li><a href={s.slug === 'zinguerie' ? '/zinguerie/' : `/${s.slug}/`}>{s.label}</a></li>
@@ -60,7 +60,7 @@ const fiche = 'https://maps.app.goo.gl/rYpVbKYbBB64Uk2y6';
     </nav>
 
     <nav class="pied__bloc pied__villes" aria-label="Communes d'intervention">
-      <h2>Les communes dans lesquelles j'interviens</h2>
+      <p class="pied__titre">Les communes dans lesquelles j'interviens</p>
       <ul>
         {villes.map((v) => (
           <li><a href={v.url ?? `/${v.slug}/`}>{v.nom}</a></li>
@@ -155,7 +155,11 @@ const fiche = 'https://maps.app.goo.gl/rYpVbKYbBB64Uk2y6';
   }
 
   /* ── Colonnes de liens ── */
-  .pied__bloc h2 {
+  .pied__titre {
+    font-family: var(--font-titres);
+    font-weight: 700;
+    text-wrap: balance;
+    text-align: left;
     color: var(--blanc);
     font-size: 1.05rem;
     line-height: 1.3;
@@ -198,6 +202,9 @@ const fiche = 'https://maps.app.goo.gl/rYpVbKYbBB64Uk2y6';
     .pied__logo, .pied__nom, .pied__adresse, .pied__horaires { grid-column: 1; }
     .pied__boutons { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
   }
+
+  /* Titres de colonnes : centrés sous 800 px, comme les autres titres du site */
+  @media (max-width: 800px) { .pied__titre { text-align: center; } }
 
   /* ── Mobile : tout centré, une colonne ── */
   @media (max-width: 680px) {

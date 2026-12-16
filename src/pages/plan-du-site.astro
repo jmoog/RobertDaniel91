@@ -51,7 +51,7 @@ const zingueriePages = sousPagesZinguerie;
       <h2>Villes d'intervention</h2>
       <ul>
         {villes.map((v) => (
-          <li><a href={`/${v.slug}/`}>Couvreur {v.nom}</a></li>
+          <li><a href={v.url ?? `/${v.slug}/`}>Couvreur {v.nom}</a></li>
         ))}
       </ul>
     </div>

@@ -137,7 +137,7 @@ const fleche = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
     <div class="conteneur">
       <h2 class="dr-h2 dr-centre" data-anim="up">Les communes dans lesquelles j'interviens</h2>
       <ul class="dr-villes" data-anim="up">
-        {villes.map((v) => (<li><a href={`/${v.slug}/`}>{v.nom}</a></li>))}
+        {villes.map((v) => (<li><a href={v.url ?? `/${v.slug}/`}>{v.nom}</a></li>))}
       </ul>
     </div>
   </section>

@@ -14,6 +14,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FilAriane from '../../components/FilAriane.astro';
 import CartesRealisations from '../../components/CartesRealisations.astro';
+import MairieEtrechy from '../../components/MairieEtrechy.astro';
 import realisations from '../../data/realisations.json';
 import '../../styles/design-accueil.css';
 
@@ -107,7 +108,7 @@ const moisMaj = r.mois.charAt(0).toUpperCase() + r.mois.slice(1);
   <!-- ══ HERO ══ -->
   <section class="dr-hero">
     <div class="conteneur">
-      <FilAriane id={`${pageUrl}#breadcrumb`} items={[{ label: 'Accueil', href: '/' }, { label: villeNom, href: r.pageVille }, { label: r.h1 }]} />
+      <FilAriane id={`${pageUrl}#breadcrumb`} items={[{ label: 'Accueil', href: '/' }, r.pageVille === '/' ? { label: 'Réalisations', href: '/realisations/' } : { label: villeNom, href: r.pageVille }, { label: r.h1 }]} />
     </div>
     <div class="conteneur dr-hero__grille">
       <h1 class="dr-hero__titre">{r.h1}</h1>
@@ -196,6 +197,8 @@ const moisMaj = r.mois.charAt(0).toUpperCase() + r.mois.slice(1);
       </section>
     );
   })}
+
+  {r.blocMairie && <MairieEtrechy />}
 
   <!-- ══ CTA (camions) ══ -->
   <section class={`dr-section rl-cta ${suite.length % 2 === 0 ? 'dr-section--gris' : ''}`}>

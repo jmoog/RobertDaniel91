@@ -98,10 +98,12 @@ export default defineConfig({
     '/services/ramonage-cheminee-91/': '/ramonage-cheminee/',
 
     // Pages villes
-    '/couvreur-a-etrechy-91580/': '/couvreur-etrechy/',
-    '/couvreur-a-etrechy-91580/remplacement-de-toiture-a-etrechy/': '/couvreur-etrechy/',
-    '/couvreur-a-etrechy-91580/isolation-de-toiture-a-etrechy/': '/couvreur-etrechy/',
-    '/couvreur-a-etrechy-91580/etancheite-de-toiture-a-etrechy/': '/couvreur-etrechy/',
+    // Page Étréchy fusionnée dans l'accueil (déc. 2026)
+    '/couvreur-etrechy/': '/',
+    '/couvreur-a-etrechy-91580/': '/',
+    '/couvreur-a-etrechy-91580/remplacement-de-toiture-a-etrechy/': '/',
+    '/couvreur-a-etrechy-91580/isolation-de-toiture-a-etrechy/': '/',
+    '/couvreur-a-etrechy-91580/etancheite-de-toiture-a-etrechy/': '/',
     '/couvreur-a-etampes-91150/': '/couvreur-etampes/',
     '/couvreur-a-orsay-91400/': '/couvreur-orsay/',
     '/couvreur-a-orsay-91400/nettoyage-de-toiture-a-orsay/': '/couvreur-orsay/',

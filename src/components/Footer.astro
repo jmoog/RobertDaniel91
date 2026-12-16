@@ -63,7 +63,7 @@ const fiche = 'https://maps.app.goo.gl/rYpVbKYbBB64Uk2y6';
       <h2>Les communes dans lesquelles j'interviens</h2>
       <ul>
         {villes.map((v) => (
-          <li><a href={`/${v.slug}/`}>{v.nom}</a></li>
+          <li><a href={v.url ?? `/${v.slug}/`}>{v.nom}</a></li>
         ))}
       </ul>
     </nav>

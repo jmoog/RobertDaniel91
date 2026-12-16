@@ -4,14 +4,19 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingContact from '../components/FloatingContact.astro';
 import CookieBanner from '../components/CookieBanner.astro';
-import villes from '../data/villes.json';
+import { construireGraphe, ENTREPRISE, NOM_SITE, type ElementAriane } from '../lib/schemas';
 
 export interface Props {
   title: string;
   description: string;
   canonical?: string;
   ogImage?: string;
+  /** Nœuds de données structurées propres à la page (service, photos, FAQ…) */
   extraSchemas?: object[];
+  /** Fil d'Ariane de la page : le même tableau que celui passé à <FilAriane /> */
+  ariane?: ElementAriane[];
+  /** Type du nœud de page : WebPage par défaut, AboutPage, ContactPage… */
+  typePage?: string;
   noindex?: boolean;
 }
 
@@ -19,11 +24,25 @@ const {
   title,
   description,
   canonical,
-  ogImage = '/images/logo-robert-daniel.png',
+  ogImage,
   extraSchemas = [],
+  ariane,
+  typePage,
   noindex = false,
 } = Astro.props;
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toString();
+
+// Données structurées : un seul graphe par page, assemblé par src/lib/schemas.ts
+const graphe = construireGraphe({
+  url: canonicalURL,
+  titre: title,
+  description,
+  image: ogImage,
+  ariane,
+  typePage,
+  sansPage: Astro.url.pathname.startsWith('/404'),
+  extras: extraSchemas,
+});
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -69,65 +88,12 @@ const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toStri
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />
+    <meta property="og:image" content={new URL(ogImage ?? ENTREPRISE.logo.chemin, Astro.site).toString()} />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content="Robert Daniel Couverture — Artisan couvreur dans l'Essonne" />
+    <meta property="og:site_name" content={NOM_SITE} />
 
-    <!-- Donnees structurees RoofingContractor -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "RoofingContractor",
-      "@id": "https://robert-daniel-couverture.fr/#localbusiness",
-      "name": "Robert Daniel Couverture",
-      "legalName": "SAS MR ROBERT",
-      "alternateName": ["Robert Daniel", "MR ROBERT"],
-      "description": "Entreprise de couverture artisanale dans l'Essonne (91) : rénovation, réparation et démoussage de toiture, zinguerie, isolation, pose de fenêtres de toit Velux, ramonage et vérification de toiture par drone. Garantie décennale.",
-      "image": [
-        "https://robert-daniel-couverture.fr/images/hero-renovation-toiture-etrechy.jpg",
-        "https://robert-daniel-couverture.fr/images/logo-robert-daniel.png"
-      ],
-      "logo": { "@type": "ImageObject", "url": "https://robert-daniel-couverture.fr/images/logo-robert-daniel.png", "width": 1024, "height": 512, "caption": "Logo Robert Daniel Couverture, artisan couvreur dans l'Essonne" },
-      "url": "https://robert-daniel-couverture.fr/",
-      "telephone": "+33683961518",
-      "email": "robert.entreprise@outlook.fr",
-      "founder": { "@type": "Person", "name": "Robert Daniel", "jobTitle": "Président" },
-      "priceRange": "€€",
-      "currenciesAccepted": "EUR",
-      "paymentAccepted": "Espèces, Chèque, Virement bancaire",
-      "taxID": "FR69937889236",
-      "isicV4": "4391",
-      "naics": "238160",
-      "address": { "@type": "PostalAddress", "streetAddress": "42 Grande Rue", "postalCode": "91580", "addressLocality": "Étréchy", "addressRegion": "Île-de-France", "addressCountry": "FR" },
-      "geo": { "@type": "GeoCoordinates", "latitude": 48.4929035, "longitude": 2.1912066 },
-      "hasMap": "https://maps.google.com/?cid=15045529930066125536",
-      "sameAs": ["https://maps.google.com/?cid=15045529930066125536"],
-      "areaServed": [
-        { "@type": "AdministrativeArea", "name": "Essonne" },
-        ...villes.map((v) => ({ "@type": "City", "name": v.nom, "postalCode": v.codePostal }))
-      ],
-      "openingHoursSpecification": [
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "18:00" },
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "17:00" },
-        { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "14:00" }
-      ],
-      "hasOfferCatalog": { "@type": "OfferCatalog", "name": "Services de couverture", "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rénovation de toiture" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Remplacement de toiture" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Réparation de toiture" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Nettoyage et démoussage de toiture" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Charpente" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Isolation de toiture" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pose de fenêtres de toit Velux" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Zinguerie et gouttières" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Inspection de toiture par drone" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ramonage de cheminée" } }
-      ]},
-      "knowsAbout": ["Couverture", "Zinguerie", "Charpente", "Rénovation de toiture", "Remplacement de toiture", "Réparation de toiture", "Nettoyage de toiture", "Isolation de toiture", "Pose de fenêtres de toit Velux", "Inspection de toiture par drone", "Ramonage de cheminée", "Gouttières"]
-    })} />
-
-    {extraSchemas.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-    ))}
+    <!-- Données structurées : graphe unique (entreprise, site, page, fil d'Ariane, nœuds de la page) -->
+    <script type="application/ld+json" set:html={JSON.stringify(graphe)} />
   </head>
   <body>
     <Header />

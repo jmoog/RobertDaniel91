@@ -5,12 +5,13 @@ import CtaDevis from '../components/CtaDevis.astro';
 
 import AvisGoogle from '../components/AvisGoogle.astro';
 const title = 'À propos - Robert Daniel Couverture - Couvreur Essonne';
-const description = "Decouvrez Robert Daniel Couverture, artisan couvreur installe à Étréchy dans l'Essonne (91). Plus de 15 ans d'experience en couverture, charpente et zinguerie.";
+const description = "Découvrez Robert Daniel Couverture, artisan couvreur installé à Étréchy dans l'Essonne (91). Plus de 15 ans d'expérience en couverture, charpente et zinguerie.";
+const ariane = [{ label: 'Accueil', href: '/' }, { label: 'À propos' }];
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ariane={ariane} typePage="AboutPage">
   <section class="hero">
     <div class="conteneur">
-      <FilAriane items={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]} />
+      <FilAriane items={ariane} />
     </div>
     <div class="conteneur apropos-hero__grille">
       <div class="apropos-hero__texte">

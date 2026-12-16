@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import node from '@astrojs/node';
+import verifierSchemas from './integrations/verifier-schemas.mjs';
 
 export default defineConfig({
   site: 'https://robert-daniel-couverture.fr',
@@ -114,6 +115,8 @@ export default defineConfig({
   },
 
   integrations: [
+    // Contrôle des données structurées en fin de construction : une incohérence arrête la mise en ligne
+    verifierSchemas(),
     sitemap({
       filter: (page) => !page.includes('/merci/') && !page.includes('/remplacement-toiture/') && !page.includes('/contact/'),
       serialize(item) {

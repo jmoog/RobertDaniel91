@@ -12,12 +12,13 @@ const description = "Demandez votre devis gratuit à Robert Daniel, couvreur zin
 // L'envoi des emails passe par la route serveur /api/devis (Brevo).
 const TURNSTILE_SITE_KEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 
+const ariane = [{ label: 'Accueil', href: '/' }, { label: 'Devis gratuit' }];
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ariane={ariane} typePage="ContactPage">
   <!-- Hero + formulaire -->
   <section class="hero devis-hero">
     <div class="conteneur">
-      <FilAriane items={[{ label: 'Accueil', href: '/' }, { label: 'Devis gratuit' }]} />
+      <FilAriane items={ariane} />
     </div>
     <div class="conteneur devis-hero__grille">
       <div class="devis-hero__texte">

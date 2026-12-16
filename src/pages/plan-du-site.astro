@@ -10,11 +10,12 @@ const title = 'Plan du site - Robert Daniel Couverture';
 const description = "Plan du site robert-daniel-couverture.fr. Toutes les pages du site : prestations de couverture, communes dans lesquelles j'interviens, réalisations et informations.";
 
 const zingueriePages = sousPagesZinguerie;
+const ariane = [{ label: 'Accueil', href: '/' }, { label: 'Plan du site' }];
 ---
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} ariane={ariane}>
   <section class="section">
     <div class="conteneur prose" style="max-width:70ch;margin-inline:auto;">
-      <FilAriane items={[{ label: 'Accueil', href: '/' }, { label: 'Plan du site' }]} />
+      <FilAriane items={ariane} />
       <h1>Plan du site</h1>
 
       <h2>Pages principales</h2>

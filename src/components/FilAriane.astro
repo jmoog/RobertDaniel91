@@ -1,23 +1,14 @@
 ---
-// Fil d'Ariane avec donnees structurees BreadcrumbList (SEO).
+// Fil d'Ariane affiché. Ses données structurées (BreadcrumbList) sont produites
+// par BaseLayout à partir du même tableau, passé par la propriété `ariane` :
+//   const ariane = [{ label: 'Accueil', href: '/' }, { label: 'Zinguerie' }];
+//   <BaseLayout ariane={ariane} …> … <FilAriane items={ariane} />
+// Le contrôle de construction refuse une page dont le fil affiché et le fil
+// déclaré ne correspondent pas.
 export interface Props {
   items: Array<{ label: string; href?: string }>;
-  /** @id du BreadcrumbList (permet de le référencer depuis le nœud WebPage) */
-  id?: string;
 }
-const { items, id } = Astro.props;
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  ...(id ? { '@id': id } : {}),
-  itemListElement: items.map((it, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: it.label,
-    ...(it.href ? { item: new URL(it.href, Astro.site).toString() } : {}),
-  })),
-};
+const { items } = Astro.props;
 ---
 <nav class="fil-ariane" aria-label="Fil d'Ariane">
   {items.map((it, i) => (
@@ -27,4 +18,3 @@ const schema = {
     </>
   ))}
 </nav>
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />

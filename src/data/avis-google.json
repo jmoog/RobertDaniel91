@@ -1,18 +1,39 @@
 {
   "source": "Fiche Google « Robert Daniel Artisan couvreur dans l’Essonne »",
   "lien": "https://maps.app.goo.gl/rYpVbKYbBB64Uk2y6",
-  "releveLe": "2026-10-13",
-  "total": 72,
+  "releveLe": "2026-12-16",
+  "total": 76,
   "moyenne": 4.96,
   "moyenneAffichee": "5,0",
   "repartition": {
-    "5": 69,
+    "5": 73,
     "4": 3,
     "3": 0,
     "2": 0,
     "1": 0
   },
   "avis": [
+    {
+      "id": "jean-christophe-nuquet",
+      "nom": "Jean-Christophe Nuquet",
+      "note": 5,
+      "visite": "novembre 2026",
+      "texte": "Excellents conseils de ce professionnel, sérieux et pédagogue. Tarifs tout à fait compétitifs. Je recommande M. Robert !"
+    },
+    {
+      "id": "guillaume-gradeau",
+      "nom": "Guillaume Gradeau",
+      "note": 5,
+      "visite": "novembre 2026",
+      "texte": "Travail soigné, a l'écoute du client."
+    },
+    {
+      "id": "laurent-sortant",
+      "nom": "Laurent Sortant",
+      "note": 5,
+      "visite": "octobre 2026",
+      "texte": "Très sérieux et très bon travail"
+    },
     {
       "id": "morgane-duval-yoan-palumbo",
       "nom": "Morgane Duval & Yoan Palumbo",

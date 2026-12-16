@@ -22,7 +22,7 @@ const fiche = 'https://maps.google.com/?cid=15045529930066125536';
 
       <a class="pied__adresse" href={fiche} target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-        <span>42 Grande Rue<br />91580 Étréchy</span>
+        <address>42 Grande Rue<br />91580 Étréchy</address>
       </a>
 
       <div class="pied__boutons">
@@ -134,6 +134,7 @@ const fiche = 'https://maps.google.com/?cid=15045529930066125536';
   }
   .pied__adresse svg, .pied__horaires svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 1px; }
   .pied__adresse svg { color: var(--cuivre); }
+  .pied__adresse address { font-style: normal; }
 
   .pied__boutons { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; margin-top: 0.3rem; }
   .pied .btn--blanc, .pied .btn--blanc:hover { color: var(--bleu-fonce); text-decoration: none; }

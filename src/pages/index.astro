@@ -170,7 +170,10 @@ const extraSchemas = [{
     <div class="conteneur et-bureau">
       <div class="et-bureau__texte" data-anim="up">
         <h2 class="dr-h2">Votre entreprise de couverture à Étréchy</h2>
-        <p class="et-coord"><strong>42 Grande Rue, 91580 Étréchy</strong><br />Du lundi au vendredi, de 8 h à 18 h<br />Le samedi, de 10 h à 17 h<br />Le dimanche, de 8 h à 14 h</p>
+        <div class="et-coord">
+          <address><strong>42 Grande Rue, 91580 Étréchy</strong></address>
+          <p>Du lundi au vendredi, de 8 h à 18 h<br />Le samedi, de 10 h à 17 h<br />Le dimanche, de 8 h à 14 h</p>
+        </div>
         <p>Vous rencontrez un problème avec votre toiture&nbsp;? Vous avez un projet de rénovation&nbsp;? Vous souhaitez refaire votre toit ou installer une fenêtre de toit Velux&nbsp;? Je vous accueille dans mes locaux de la Grande Rue à Étréchy.</p>
         <p>J'interviens partout dans l'Essonne, pour votre toiture, la charpente, l'isolation, les fenêtres de toit et la zinguerie. Mes devis et mes déplacements sont gratuits.</p>
       </div>
@@ -552,7 +555,9 @@ const extraSchemas = [{
   .et-bureau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 64px; }
   .et-bureau__texte { display: flex; flex-direction: column; gap: 18px; }
   .et-bureau__texte > p { margin: 0; font-size: 17px; line-height: 1.7; color: var(--gris-700); }
-  .et-bureau__texte > .et-coord { font-size: 18px; color: var(--bleu-fonce); }
+  .et-bureau__texte > .et-coord { font-size: 18px; line-height: 1.7; color: var(--bleu-fonce); }
+  .et-coord address { font-style: normal; text-align: left; }
+  .et-coord p { margin: 0; }
   .et-bureau__media { display: flex; flex-direction: column; gap: 18px; }
   .et-bureau__media img {
     display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
